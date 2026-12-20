@@ -85,7 +85,11 @@ function handelSearch(e) {
     }
 
     const title = tab.querySelector('.tab-title').textContent;
-    if (title.toLocaleLowerCase().includes(searchTxt)) {
+    const url = tab.querySelector('.tab-url').textContent;
+    if (
+      title.toLocaleLowerCase().includes(searchTxt) ||
+      url.toLocaleLowerCase().includes(searchTxt)
+    ) {
       tab.classList.remove('search-not-match');
     } else {
       tab.classList.add('search-not-match');
@@ -121,55 +125,6 @@ function handleSwitch(e) {
   browser.windows.update(wId, { focused: true });
   window.close();
 }
-
-// async function populateTabsList() {
-//   let tabs = await browser.tabs.query({ windowType: 'normal' });
-//   const tabList = document.querySelector('#tab-list');
-//   const tabListItemTemplate = document.querySelector('#tab-list-item');
-//   const preview = document.querySelector('#preview');
-//
-//   // clear tablist
-//   tabList.innerHTML = '';
-//
-//   // populate tab list
-//   for (const tab of tabs) {
-//     const clone = document.importNode(tabListItemTemplate.content, true);
-//     let li = clone.querySelector('li');
-//     let tabTitle = clone.querySelector('.tab-title');
-//     let tabUrl = clone.querySelector('.tab-url');
-//     let tabCloseBtn = clone.querySelector('.close-btn');
-//     let tabFavicon = clone.querySelector('.tab-favicon');
-//
-//     li.dataset.tabId = tab.id;
-//     li.dataset.tabIndex = tab.index;
-//     li.dataset.windowId = tab.windowId;
-//
-//     tabTitle.textContent = tab.title;
-//     tabUrl.textContent = tab.url;
-//
-//     tabCloseBtn.dataset.tabId = tab.id;
-//     tabCloseBtn.dataset.windowId = tab.windowId;
-//
-//     tabFavicon.src = tab.favIconUrl;
-//
-//     li.addEventListener('click', handleSwitch);
-//     tabCloseBtn.addEventListener('click', handleClose);
-//     tabFavicon.addEventListener('error', handleFaviconFailure);
-//
-//     // handle previews
-//     ['mouseenter', 'focus'].forEach((e) => {
-//       li.addEventListener(e, () => {
-//         previewTimer = setTimeout(async () => {
-//           let tabPreview = await browser.tabs.captureTab(tab.id);
-//           preview.src = tabPreview;
-//           preview.classList.remove('hidden');
-//         }, 100);
-//       });
-//     });
-//
-//     tabList.append(clone);
-//   }
-// }
 
 initTabList();
 initPreviewCache();
